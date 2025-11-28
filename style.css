@@ -1,0 +1,762 @@
+/* --- Global Styles & Variables (Dark Blue Theme) --- */
+:root {
+    --primary-color: #0d1a26;       /* Deep Navy Blue Background */
+    --secondary-color: #1a2c3e;     /* Slightly Lighter Card Background */
+    --navbar-color: #041c46;        /* Darker, more professional charcoal-navy for Navbar */
+    --accent-color-start: #2774AE;  /* The requested medium blue */
+    --accent-color-end: #00bcd4;    /* Cyan End for Gradient */
+    --text-light: #e0f7fa;          /* Light Aqua Text */
+    --text-muted: #a0c4ff;          /* Muted light blue text */
+    --active-bg-color: #1a324d; 
+    --padding-lg: 100px;
+    --border-radius: 8px;
+    --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    --box-shadow-premium: 0 4px 10px rgba(0, 0, 0, 0.9); 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: none;
+    color: var(--accent-color-end);
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+a:hover {
+    color: var(--accent-color-start);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Typography & Headings --- */
+.section-title {
+    text-align: center;
+    padding: 20px 0 60px;
+}
+
+.section-title h2 {
+    font-size: 2.5rem;
+    color: var(--text-light);
+    margin-bottom: 5px;
+}
+
+.section-title p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+/* --- Gradient & Utility Classes --- */
+.gradient-text {
+    background: linear-gradient(to right, var(--accent-color-start), var(--accent-color-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent; 
+}
+
+/* --- Buttons (Using Gradient) --- */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 10px;
+}
+
+.btn-primary {
+    background-image: linear-gradient(to right, var(--accent-color-start) 0%, var(--accent-color-end) 100%);
+    color: var(--primary-color);
+    border: none;
+}
+
+.btn-primary:hover {
+    background-image: linear-gradient(to right, var(--accent-color-end) 0%, var(--accent-color-start) 100%);
+    box-shadow: 0 0 15px rgba(39, 116, 174, 0.8);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--accent-color-end);
+    border: 2px solid var(--accent-color-end);
+}
+
+.btn-secondary:hover {
+    background-color: var(--accent-color-start);
+    color: var(--text-light);
+    border-color: var(--accent-color-start);
+}
+
+/* --- Navigation (Premium Dark Blue) --- */
+.navbar {
+    background-color: var(--navbar-color); 
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: none; 
+    box-shadow: var(--box-shadow-premium); 
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-light);
+}
+
+.logo span {
+    color: var(--accent-color-end);
+}
+
+.nav-menu a {
+    color: var(--text-light);
+    margin-left: 25px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+.nav-menu a:active,
+.nav-menu a:hover {
+    background-color: var(--active-bg-color); 
+    color: var(--accent-color-end);
+}
+
+.hamburger {
+    display: none; 
+    cursor: pointer;
+    padding: 10px;
+}
+
+.hamburger .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: var(--text-light);
+    transition: all 0.3s ease-in-out;
+}
+
+/* --- Hero Section --- */
+.hero {
+    padding: var(--padding-lg) 0;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    background: linear-gradient(to right, var(--accent-color-end), var(--text-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent; 
+}
+
+
+.hero-subtitle {
+    font-size: 1.8rem;
+    color: var(--accent-color-end);
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.hero-description {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+.profile-photo {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid var(--accent-color-start); 
+    box-shadow: 0 0 25px rgba(39, 116, 174, 0.5); 
+}
+
+.hero-social {
+    margin-top: 30px;
+}
+
+.hero-social .social-link {
+    font-size: 2rem;
+    margin-right: 20px;
+    color: var(--text-light);
+}
+
+.hero-social .social-link:hover {
+    color: var(--accent-color-end);
+}
+
+/* --- General Section Styling --- */
+section {
+    padding: var(--padding-lg) 0;
+}
+
+.about, .skills, .publications, .certifications {
+    background-color: var(--secondary-color);
+}
+
+/* --- About Section --- */
+.about-content {
+    display: flex;
+    justify-content: center;
+}
+
+.about-text {
+    max-width: 800px;
+    text-align: center;
+}
+
+.about-text p {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+}
+
+.about-info {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+    text-align: left;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 20px;
+    border: 1px solid #28445e;
+    border-radius: var(--border-radius);
+    background-color: var(--primary-color);
+    flex: 1;
+}
+
+.info-item i {
+    font-size: 1.5rem;
+    background: linear-gradient(to bottom right, var(--accent-color-start), var(--accent-color-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.info-item h3 {
+    margin-bottom: 5px;
+    color: var(--accent-color-end);
+}
+
+.info-item span {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* --- Professional Skills Section Styling --- */
+
+.skills-grid-pro {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.skill-group {
+    background-color: var(--secondary-color);
+    padding: 35px;
+    border-radius: var(--border-radius);
+    /* Updated border for subtle look */
+    border: 1px solid var(--primary-color-light); 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+    /* Required for hover light effect */
+    position: relative;
+    overflow: hidden;
+    z-index: 1; 
+}
+
+/* NEW: Hover Light Effect Pseudo-element */
+.skill-group::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, var(--accent-color-start) 0%, transparent 70%);
+    opacity: 0;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease-out, height 0.4s ease-out, opacity 0.4s ease-out;
+    z-index: -1; 
+}
+
+.skill-group:hover {
+    transform: translateY(-5px); /* Slightly more lift on hover */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6); 
+}
+
+/* NEW: Activate Hover Light Effect */
+.skill-group:hover::before {
+    width: 250px; 
+    height: 250px; 
+    opacity: 0.15; 
+}
+
+/* Updated: Consistent Title Background */
+.skill-group h3 {
+    font-size: 1.6rem;
+    color: var(--text-light);
+    margin-bottom: 10px;
+    /* Title background and padding */
+    padding: 12px 15px; 
+    background: linear-gradient(to right, var(--accent-color-start) 0%, var(--accent-color-end) 100%);
+    border-radius: var(--border-radius);
+    text-align: left;
+    position: relative;
+    z-index: 2; 
+    
+    /* Removed padding-bottom and border-bottom from old style */
+}
+
+/* Updated: Icon Color for Contrast */
+.skill-group h3 i {
+    color: var(--primary-color); /* Contrast color against the gradient background */
+    margin-right: 10px;
+}
+
+.skill-description {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+/* --- 1. Skill Bar Styles (For Primary Skills) --- */
+.skill-item-bar {
+    margin-bottom: 25px;
+}
+
+.skill-name {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 5px;
+}
+
+.skill-bar-bg {
+    background-color: var(--primary-color-light); /* Background track color */
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.skill-bar-fill {
+    height: 100%;
+    /* Use the gradient for a modern, high-contrast bar */
+    background: linear-gradient(to right, var(--accent-color-start), var(--accent-color-end));
+    transition: width 1s ease-in-out; /* Smooth fill animation */
+    /* Width is set inline in HTML: style="width: 90%;" */
+}
+
+/* --- 2. Tag Cloud Styles (For Supporting Skills) --- */
+.tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.skill-tag {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: var(--primary-color);
+    color: var(--accent-color-start);
+    border: 1px solid var(--accent-color-start);
+    border-radius: 20px; /* Pill shape */
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+.skill-tag:hover {
+    background-color: var(--accent-color-start);
+    color: var(--text-dark);
+}
+
+/* Responsive adjustments */
+@media (max-width: 850px) {
+    .skills-grid-pro {
+        grid-template-columns: 1fr; /* Stacks vertically on smaller screens */
+    }
+}
+
+/* --- Projects & Certifications Sections (Shared Card Style) --- */
+.projects-grid, .certifications-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.project-card {
+    background-color: var(--secondary-color);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+}
+
+.project-image {
+    background-image: linear-gradient(to right, var(--accent-color-start), var(--accent-color-end));
+    color: var(--primary-color);
+    text-align: center;
+    padding: 30px 0;
+    font-size: 3rem;
+}
+
+.project-content {
+    padding: 25px;
+}
+
+.project-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.project-tech {
+    color: var(--accent-color-end);
+    font-weight: 500;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.project-description {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+
+/* --- Publications Section --- */
+.publication-card {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    background-color: var(--primary-color);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    max-width: 900px;
+    margin: 0 auto;
+    box-shadow: var(--box-shadow);
+    border: 1px solid #28445e;
+}
+
+.publication-icon i {
+    font-size: 3rem;
+    background: linear-gradient(to right, var(--accent-color-start), var(--accent-color-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    flex-shrink: 0;
+}
+
+.publication-conference {
+    font-style: italic;
+    color: var(--accent-color-end);
+    margin-bottom: 10px;
+}
+
+
+/* --- Contact Section Styling (Minimalist, Focused Design) --- */
+
+.contact-content-minimal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    /* Use a light border/line to frame the content without a heavy box */
+    border-top: 2px solid var(--secondary-color); 
+    border-bottom: 2px solid var(--secondary-color);
+}
+
+.contact-pitch {
+    font-size: 1.25rem;
+    color: var(--text-light);
+    margin-bottom: 40px;
+    line-height: 1.6;
+    max-width: 650px;
+}
+
+.contact-cta-btn {
+    /* Large, prominent button */
+    padding: 18px 45px; 
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: none; /* Keep capitalization clean */
+    letter-spacing: normal;
+    /* Use the gradient style defined in .btn-primary */
+}
+
+.contact-info-footer {
+    margin-top: 40px;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.contact-info-footer i {
+    color: var(--accent-color-end);
+    margin-right: 5px;
+}
+
+/* Ensure the title uses the new text */
+.section-title h2 {
+    /* ... existing styles ... */
+    margin-bottom: 5px;
+}
+
+/* --- Footer --- */
+.footer {
+    background-color: var(--navbar-color); 
+    padding: 25px 0;
+    text-align: center; /* Center the entire footer content */
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.footer-content {
+    text-align: center; /* Ensures text inside this div is also centered */
+}
+
+
+/* --- Media Queries (Responsiveness) --- */
+@media (max-width: 992px) {
+    /* FIX: Ensure Hamburger button shows on mobile/tablet screens */
+    .hamburger {
+        display: block; 
+    }
+    
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        background-color: var(--navbar-color); 
+        border-top: 1px solid var(--secondary-color);
+        padding: 10px 0; 
+    }
+    
+    .nav-menu.active {
+        display: flex;
+    }
+    
+    .nav-menu a {
+        margin: 0;
+        padding: 12px 20px;
+        border-bottom: 1px solid #102030; 
+        transition: background-color 0.2s ease;
+    }
+    .nav-menu a:active,
+    .nav-menu a:hover {
+        background-color: var(--active-bg-color); 
+    }
+    .nav-menu a:last-child {
+        border-bottom: none;
+    }
+
+
+    .hero-content {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+    .hero-title {
+        font-size: 2.8rem;
+    }
+    .profile-photo {
+        width: 200px;
+        height: 200px;
+    }
+    .about-info {
+        flex-direction: column;
+    }
+    .publication-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    .contact-info {
+        flex-direction: column;
+    }
+    section {
+        padding: 60px 0;
+    }
+}
+
+/* --- Modal Styles --- */
+
+/* Hidden by default */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 2000; /* Must be high to cover all content */
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.85); /* Dark, slightly transparent background */
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: var(--secondary-color);
+    margin: 10% auto; /* Center vertically and horizontally, adjust margin-top for desktop */
+    padding: 30px;
+    border: 1px solid var(--accent-color-start);
+    width: 80%;
+    max-width: 600px; /* Max width for readability */
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow-premium);
+    position: relative;
+    animation-name: animatetop;
+    animation-duration: 0.4s;
+    color: var(--text-light);
+}
+
+@keyframes animatetop {
+    from {top: -300px; opacity: 0}
+    to {top: 0; opacity: 1}
+}
+
+.close-btn {
+    color: var(--text-muted);
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: var(--accent-color-end);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-title {
+    font-size: 1.8rem;
+    color: var(--accent-color-end);
+    margin-bottom: 10px;
+}
+
+.modal-tech {
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.modal-description p {
+    margin-bottom: 15px;
+}
+
+.modal-description ul {
+    list-style: disc;
+    margin-left: 20px;
+    padding-left: 0;
+}
+
+.modal-buttons {
+    margin-top: 25px;
+    text-align: right;
+}
+
+/* Style for the code button in the project card (now next to the new description button) */
+.project-links {
+    margin-top: 15px; /* Add space below project-tech */
+    display: flex;
+    justify-content: space-between; /* Space out the two buttons */
+    align-items: center;
+}
+
+.code-btn {
+    /* Make the code link look more like a button too */
+    padding: 8px 15px;
+    border: 1px solid var(--accent-color-end);
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.code-btn:hover {
+    background-color: var(--accent-color-start);
+    color: var(--primary-color);
+}
+
+/* --- New Modal Image Styles --- */
+
+
+.modal-cert-image {
+    max-width: 850px; /* Make the modal wider for the certificate */
+    padding: 20px;
+}
+
+.certificate-image {
+    width: 100%;
+    height: auto;
+    max-height: 80vh; /* Don't let it take up the entire screen height */
+    object-fit: contain; /* Ensure the image is fully visible and not cropped */
+    margin: 15px 0 25px 0;
+    border: 1px solid var(--text-muted);
+}
+.disabled-btn {
+    pointer-events: none;      /* disables click */
+    opacity: 0.5;              /* faded look */
+    cursor: not-allowed;
+}
